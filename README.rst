@@ -1,21 +1,35 @@
 django-embed-video
 ==================
 
-Django app for easy embedding YouTube and Vimeo videos and music from SoundCloud.
-
 .. image:: https://img.shields.io/badge/Django%20Commons-Project-blue.svg
    :target: https://github.com/django-commons/
    :alt: Django Commons
-.. image:: https://github.com/django-commons/django-embed-video/actions/workflows/test.yml/badge.svg
-   :target: https://github.com/django-commons/django-embed-video/actions/workflows/test.yml
-   :alt: GitHub Actions
+
+.. image:: https://img.shields.io/github/stars/django-commons/django-embed-video.svg?label=Stars&style=social
+   :target: https://github.com/django-commons/django-embed-video
+   :alt: GitHub stars
+
+.. image:: https://img.shields.io/pypi/v/django-embed-video.svg
+   :target: https://pypi.org/project/django-embed-video/
+   :alt: PyPI release
+
 .. image:: https://img.shields.io/pypi/pyversions/django-embed-video.svg
    :target: https://pypi.org/project/django-embed-video/
    :alt: Supported Python versions
+
 .. image:: https://img.shields.io/pypi/frameworkversions/django/django-embed-video.svg
    :target: https://pypi.org/project/django-embed-video/
    :alt: Supported Django versions
 
+.. image:: https://img.shields.io/readthedocs/django-embed-video.svg
+   :target: https://django-embed-video.readthedocs.io/
+   :alt: Documentation
+
+.. image:: https://github.com/django-commons/django-embed-video/actions/workflows/test.yml/badge.svg
+   :target: https://github.com/django-commons/django-embed-video/actions/workflows/test.yml
+   :alt: Test
+
+Django app for easy embedding YouTube and Vimeo videos and music from SoundCloud.
 
 Documentation
 -------------
