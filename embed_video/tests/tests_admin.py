@@ -45,6 +45,14 @@ class AdminVideoWidgetTestCase(SimpleTestCase):
             '<input name="foo" size="40" type="text" value="abcd" />',
         )
 
+    def test_render_encoded_quote_does_not_create_iframe(self):
+        url = (
+            "https://www.youtube.com/watch?feature=share&v="
+            "abc123DEF45%22%20onload%3D%22marker"
+        )
+        html = AdminVideoWidget().render("video", url)
+        self.assertNotIn("<iframe", html)
+
     def test_render_video_doesnt_exist(self):
         widget = AdminVideoWidget()
         self.assertHTMLEqual(
