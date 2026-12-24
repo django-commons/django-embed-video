@@ -333,6 +333,9 @@ class YoutubeBackend(VideoBackend):
             else:
                 raise UnknownIdException("Cannot get ID from `{0}`".format(self._url))
 
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", code):
+            raise UnknownIdException("Cannot get ID from `{0}`".format(self._url))
+
         return code
 
     def get_thumbnail_url(self):

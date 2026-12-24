@@ -112,6 +112,15 @@ class EmbedTestCase(TestCase):
             'loading="lazy" frameborder="0" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>',
         )
 
+    def test_encoded_query_markup_is_not_embedded(self):
+        url = (
+            "https://www.youtube.com/watch?feature=share&v="
+            "abc123DEF45%22%20onload%3D%22marker"
+        )
+        self.assertRenderedTemplate(
+            "{% load embed_video_tags %}{% video url %}", "", {"url": url}
+        )
+
     def test_direct_embed_invalid_url(self):
         template = """
             {% load embed_video_tags %}

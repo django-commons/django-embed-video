@@ -49,6 +49,13 @@ class EmbedVideoFormFieldTestCase(TestCase):
         url = "http://www.youtube.com/edit?abcd=abcd"
         self.assertRaises(ValidationError, self.formfield.validate, url)
 
+    def test_validation_rejects_encoded_markup_in_query_code(self):
+        url = (
+            "https://www.youtube.com/watch?feature=share&v="
+            "abc123DEF45%22%20onload%3D%22marker"
+        )
+        self.assertRaises(ValidationError, self.formfield.clean, url)
+
     def test_validation_super(self):
         self.assertRaises(ValidationError, self.formfield.validate, "")
 

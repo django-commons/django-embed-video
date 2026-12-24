@@ -59,6 +59,25 @@ class YoutubeBackendTestCase(TestCase):
         backend = self.instance("http://youtube.com/watch?id=5")
         self.assertRaises(UnknownIdException, backend.get_code)
 
+    def test_query_code_rejects_decoded_markup(self):
+        for parameter in ("v", "video_id"):
+            for code in ("abc123DEF45%22%20onload%3D%22marker", "abc%2Fdef", "%C3%A9"):
+                with self.subTest(parameter=parameter, code=code):
+                    backend = self.instance(
+                        "https://www.youtube.com/watch?feature=share&"
+                        f"{parameter}={code}"
+                    )
+                    self.assertRaises(UnknownIdException, backend.get_code)
+
+    def test_query_code_preserves_valid_characters(self):
+        for parameter in ("v", "video_id"):
+            with self.subTest(parameter=parameter):
+                backend = self.instance(
+                    "https://www.youtube.com/watch?feature=share&"
+                    f"{parameter}=abc123_DEF-5"
+                )
+                self.assertEqual(backend.code, "abc123_DEF-5")
+
     def test_thumbnail(self):
         for url in self.urls:
             backend = self.instance(url[0])

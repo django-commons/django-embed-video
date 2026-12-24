@@ -2,6 +2,11 @@
 Changes
 =======
 
+Unreleased
+----------
+
+- Reject unsafe characters in decoded YouTube video IDs.
+
 
 Release 1.5.0 (November 21, 2026)
 ---------------------------------
